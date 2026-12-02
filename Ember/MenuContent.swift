@@ -75,7 +75,7 @@ struct MenuContent: View {
     }
 }
 
-private struct ProfileToggles: View {
+struct ProfileToggles: View {
     @Binding var profile: PowerProfile
 
     var body: some View {

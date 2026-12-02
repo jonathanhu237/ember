@@ -60,17 +60,3 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         settingsWindow?.makeKeyAndOrderFront(nil)
     }
 }
-
-/// The menu's contents laid out as a window.
-private struct SettingsView: View {
-    let model: AppModel
-
-    var body: some View {
-        Form {
-            MenuContent(model: model)
-        }
-        .formStyle(.grouped)
-        // Fixed size that fits small laptop screens; the form scrolls when it is longer.
-        .frame(width: 440, height: 620)
-    }
-}
