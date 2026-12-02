@@ -61,6 +61,7 @@ final class AppModel {
     // MARK: Loop
 
     private func start() {
+        StatusItemRightClick.install()
         tick()
         loop = Task { [weak self] in
             while !Task.isCancelled {
