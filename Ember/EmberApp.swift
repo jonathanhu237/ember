@@ -19,8 +19,26 @@ struct EmberApp: App {
 /// reachable even when a menu bar manager or the notch hides Ember's menu bar item.
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
-    let model = AppModel()
+    let model: AppModel
     private var settingsWindow: NSWindow?
+    private var showSettingsObserver: NSObjectProtocol?
+
+    override init() {
+        // Checked before the model exists, so a second copy never touches power settings.
+        if SingleInstance.anotherInstanceIsRunning() {
+            SingleInstance.askRunningInstanceToShowSettings()
+            exit(0)
+        }
+        model = AppModel()
+        super.init()
+        showSettingsObserver = DistributedNotificationCenter.default().addObserver(
+            forName: SingleInstance.showSettingsNotification,
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
+            MainActor.assumeIsolated { self?.showSettings() }
+        }
+    }
 
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
         showSettings()
