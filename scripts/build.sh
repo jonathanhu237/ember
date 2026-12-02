@@ -10,14 +10,19 @@ install=false
 
 (cd EmberCore && swift test --quiet)
 mise exec -- xcodegen generate --quiet
+# The ".noindex" suffix keeps Spotlight from listing development builds next to the
+# installed app, where opening one would start a second Ember.
 xcodebuild \
     -project Ember.xcodeproj \
     -scheme Ember \
     -configuration "$configuration" \
-    -derivedDataPath build/DerivedData \
+    -derivedDataPath build/DerivedData.noindex \
     build -quiet
 
-app="build/DerivedData/Build/Products/$configuration/Ember.app"
+app="build/DerivedData.noindex/Build/Products/$configuration/Ember.app"
+# Building registers the app with Launch Services; unregister it for the same reason.
+/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister \
+    -u "$PWD/$app" 2>/dev/null || true
 echo "Built $app"
 
 if $install; then
