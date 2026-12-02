@@ -1,3 +1,5 @@
+<img src="Ember/Assets.xcassets/AppIcon.appiconset/icon_256x256.png" width="128" alt="Ember icon">
+
 # Ember
 
 [![CI](https://github.com/jonathanhu237/ember/actions/workflows/ci.yml/badge.svg)](https://github.com/jonathanhu237/ember/actions/workflows/ci.yml)
@@ -26,6 +28,8 @@ With the defaults:
 - **Plugged in, lid closed**, the Mac keeps running and every display is put to sleep (this needs [closed-lid support](#closed-lid-support)). Monitors that power the Mac over USB-C keep doing so in standby. If a display wakes up again (a jittery wireless mouse, say), Ember puts it back to sleep after 30 idle seconds.
 - **Unplugged with the lid already closed**, Ember lets go and puts the Mac to sleep.
 - On battery you can also set a charge floor below which Ember stops.
+
+Click the flame in the menu bar, with either mouse button, to change these settings. If a menu bar manager such as Ice or Thaw, or the notch, hides the flame, open Ember again from Applications or Spotlight: the same settings appear in a window.
 
 The interface is in English and Simplified Chinese and follows the system language.
 To pick a language for Ember alone, use System Settings → General → Language & Region → Applications.
